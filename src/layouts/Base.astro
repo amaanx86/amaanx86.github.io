@@ -16,8 +16,6 @@ interface Props {
   ogType?: string;
   ogImage?: string;
   allPosts?: Array<{ slug: string; title: string; description: string; tags: string[] }>;
-  /** Widens the shell so a post can carry a contents rail beside the prose. */
-  wide?: boolean;
   /** schema.org JSON-LD for this page, rendered in <head>. */
   jsonLd?: unknown;
   /** Path to a plain Markdown copy of this page, advertised to agents via rel="alternate". */
@@ -32,7 +30,6 @@ const {
   ogType = 'website',
   ogImage = '/og-default.png',
   allPosts = [],
-  wide = false,
   jsonLd,
   markdownAlternate,
 } = Astro.props;
@@ -123,7 +120,7 @@ function isActive(href: string) {
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
 
-    <div class={`shell ${wide ? 'is-wide' : ''}`}>
+    <div class="shell">
       <!-- Rail: identity, index, controls -->
       <aside class="rail">
         <div>
@@ -205,7 +202,7 @@ function isActive(href: string) {
 
         <footer class="site-footer">
           <p class="meta">
-            Amaan Ul Haq Siddiqui &middot; GPG
+            Amaan Ul Haq Siddiqui &middot; GPG{' '}
             <a href="/verify">FC47DEE803DB612A</a>
           </p>
           <p class="meta">

@@ -20,7 +20,7 @@ const { title, description, date, tags, draft } = post.data;
       {title}
       {draft && <span class="badge badge-orange" style="margin-left:0.5rem">Draft</span>}
     </h2>
-    <p class="row-desc line-clamp-2">{description}</p>
+    <p class="row-desc line-clamp-2 xl:line-clamp-3">{description}</p>
     <div class="row-tail">
       <span class="meta">{readingTime(post)} min</span>
       {tags.map((tag) => <span class="tag">{tag}</span>)}

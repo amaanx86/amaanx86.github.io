@@ -37,37 +37,39 @@ const {
 ---
 
 <article id={id} class="entry panel">
-  <div class="entry-head">
-    {iconSvg && <span class="entry-logo" aria-hidden="true" set:html={iconSvg} />}
-    <div class="entry-ident">
-      <h3 class="entry-name">{name}</h3>
-      <p class="meta">
-        {date}{place && <span> &middot; {place}</span>}
-      </p>
-    </div>
-    <div class="entry-badges">
-      <span class={`badge ${badgeClass}`}>{typeLabel}</span>
-      {lang && <span class="tag">{lang}</span>}
-    </div>
-  </div>
-
-  <p class="entry-summary">{summary}</p>
-
-  {detail && <p class="entry-detail">{detail}</p>}
-
-  {story && (
-    <details class="story">
-      <summary class="ghost-btn">
-        <svg class="story-chevron" width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
-          <path d="M6 4l4 4-4 4" />
-        </svg>
-        {story.heading}
-      </summary>
-      <div class="story-body">
-        {story.body.split('\n\n').map((para) => <p set:html={para} />)}
+  <div class="entry-main">
+    <div class="entry-head">
+      {iconSvg && <span class="entry-logo" aria-hidden="true" set:html={iconSvg} />}
+      <div class="entry-ident">
+        <h3 class="entry-name">{name}</h3>
+        <p class="meta">
+          {date}{place && <span> &middot; {place}</span>}
+        </p>
       </div>
-    </details>
-  )}
+      <div class="entry-badges">
+        <span class={`badge ${badgeClass}`}>{typeLabel}</span>
+        {lang && <span class="tag">{lang}</span>}
+      </div>
+    </div>
+
+    <p class="entry-summary">{summary}</p>
+
+    {detail && <p class="entry-detail">{detail}</p>}
+
+    {story && (
+      <details class="story">
+        <summary class="ghost-btn">
+          <svg class="story-chevron" width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M6 4l4 4-4 4" />
+          </svg>
+          {story.heading}
+        </summary>
+        <div class="story-body">
+          {story.body.split('\n\n').map((para) => <p set:html={para} />)}
+        </div>
+      </details>
+    )}
+  </div>
 
   <div class="entry-foot">
     <div class="entry-tags">

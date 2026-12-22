@@ -62,7 +62,10 @@
 
   --radius: 6px;
   --radius-sm: 4px;
-  --rail-w: 200px;
+  --rail-w: 12.5rem;
+  --shell-w: 92rem;
+  --article-w: 51.25rem;
+  --aside-w: 18.5rem;
 }
 
 .dark {
@@ -90,6 +93,11 @@
 /* ─── Base ───────────────────────────────────────────────────────────── */
 
 @layer base {
+  /* The layout is in rem, so very large displays scale it instead of growing margins. */
+  @media (min-width: 2200px) {
+    html { font-size: 112.5%; }
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -164,13 +172,12 @@
    ──────────────────────────────────────────────────────────────────────── */
 
 @layer components {
-  .shell.is-wide { max-width: 1260px; }
-
   .shell {
     display: grid;
     grid-template-columns: var(--rail-w) minmax(0, 1fr);
-    max-width: 1020px;
+    max-width: var(--shell-w);
     margin-inline: auto;
+    padding-inline: clamp(1.25rem, 2.2vw, 2rem);
   }
 
   .rail {
@@ -281,13 +288,12 @@
 
   .content {
     min-width: 0;
-    padding: 4.5rem 0 6rem 3.5rem;
+    padding: 4.5rem 0 6rem clamp(2.5rem, 4vw, 4rem);
   }
 
   /* ─── Mobile: the rail folds into a bar + drawer ─────────────────────── */
   @media (max-width: 1023px) {
-    .shell,
-    .shell.is-wide { display: block; max-width: 100%; }
+    .shell { display: block; max-width: 100%; padding-inline: 0; }
     .rail {
       position: sticky;
       top: 0;
@@ -344,6 +350,7 @@
     line-height: 1.7;
     color: var(--text-muted);
     max-width: 58ch;
+    text-wrap: pretty;
   }
 
   /* Repeated verbatim on every page: index, title, rule, optional action. */
@@ -457,7 +464,8 @@
   }
   .row-arrow {
     color: var(--text-faint);
-    padding-top: 0.35rem;
+    /* Margin, not padding: padding would shrink the svg inside its border-box. */
+    margin-top: 0.3rem;
     transition: color 0.15s ease, transform 0.18s ease;
   }
   .row:hover .row-arrow {
@@ -468,6 +476,28 @@
     .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .row-meta { padding-top: 0; margin-bottom: 0.35rem; }
     .row-arrow { display: none; }
+  }
+  /* Wide: tags move beside the text, so the text fills its own column. Related
+     posts sit in the narrower article column and keep the stacked form. */
+  @media (min-width: 1280px) {
+    .row:not(.post-layout *) > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--aside-w);
+      grid-template-rows: auto 1fr;
+      column-gap: 2.5rem;
+    }
+    .row:not(.post-layout *) > div > .row-title,
+    .row:not(.post-layout *) > div > .row-desc { grid-column: 1; }
+    .row:not(.post-layout *) > div > .row-tail {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-content: flex-start;
+      margin-top: 0.1rem;
+    }
+    /* Start-aligned: a stretched clamp box would show a sliver of the hidden line. */
+    .row:not(.post-layout *) .row-desc { align-self: start; }
+    .row-title { font-size: 1.0625rem; }
+    .row-desc { font-size: 0.9375rem; }
   }
 
   /* ─── Definition rows (background, stack, colophon tables) ───────────── */
@@ -698,6 +728,9 @@
 
 .prose p { color: var(--text); }
 
+/* h2 draws its own rule, so a Markdown --- directly above it would double up. */
+.prose hr:has(+ h2) { display: none; }
+
 .prose h2 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -876,20 +909,25 @@ pre.astro-code code {
 .code-copy:hover { color: var(--accent); border-color: var(--accent-line); }
 
 /* ─── Post layout + contents rail ──────────────────────────────────────
-   Blog posts widen the shell and split the content column into prose plus
-   a sticky contents rail. Below 1280px the rail drops and prose goes full
-   width, so the reading measure never changes.
+   Blog posts split the content column into prose plus a sticky contents
+   rail. Below 1280px the rail drops. Prose type steps up with the column
+   at 1440px, so the line length stays at roughly 85 characters.
    ──────────────────────────────────────────────────────────────────────── */
 
-.post-layout > article { max-width: 720px; }
+.post-layout > article { max-width: 45rem; }
+@media (min-width: 1440px) {
+  .post-layout > article { max-width: var(--article-w); }
+  .post-layout .prose,
+  .post-layout .post-lede { font-size: 1.1875rem; }
+}
 
 @media (min-width: 1280px) {
   .post-layout {
     display: grid;
-    grid-template-columns: minmax(0, 720px) 210px;
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, var(--article-w)) minmax(13rem, 15rem);
+    gap: clamp(2.5rem, 4vw, 4rem);
     align-items: start;
-    justify-content: start;
+    justify-content: space-between;
   }
 }
 
@@ -1146,7 +1184,8 @@ details > summary::-webkit-details-marker { display: none; }
   }
 
   @media (max-width: 640px) {
-    .listrow {
+    .listrow,
+    .listrow:has(.listrow-lead) {
       flex-direction: column;
       align-items: flex-start;
       gap: 0.2rem;
@@ -1297,7 +1336,7 @@ details > summary::-webkit-details-marker { display: none; }
     font-size: 1.05rem;
     line-height: 1.65;
     color: var(--text-muted);
-    max-width: 60ch;
+    text-wrap: pretty;
   }
 
   .post-tags {
@@ -1476,6 +1515,10 @@ details > summary::-webkit-details-marker { display: none; }
     border-right: 1px solid var(--border);
   }
   .stat:last-child { border-right: none; }
+  @media (max-width: 640px) {
+    .stat { min-width: 0; padding: 0.8rem 0.7rem; }
+    .stat .label { letter-spacing: 0.04em; }
+  }
   .stat-n {
     font-family: var(--font-mono);
     font-size: 1.35rem;
@@ -1485,6 +1528,49 @@ details > summary::-webkit-details-marker { display: none; }
   }
 
   .entry-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .panel-columns > .entry-summary + .entry-summary { margin-top: 0.9rem; }
+  .panel-split > .row-desc { margin-top: 0.85rem; }
+
+  /* Wide: story on the left, tags and links in a rail on the right. */
+  @media (min-width: 1280px) {
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--aside-w);
+      column-gap: 1.75rem;
+    }
+    .entry > .entry-foot {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 1rem;
+      margin-top: 0;
+      padding: 0.1rem 0 0 1.5rem;
+      border-top: none;
+      border-left: 1px solid var(--border);
+    }
+    .entry > .entry-foot .entry-links { flex-direction: column; gap: 0.5rem; }
+    .entry-main .entry-summary { font-size: 1rem; }
+    .entry-main .story-body p { font-size: 0.9375rem; }
+
+    /* Two-paragraph panels read as two columns instead of over-long lines. */
+    .panel-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+    .panel-columns > .entry-summary + .entry-summary { margin-top: 0; }
+
+    .panel-split {
+      display: grid;
+      grid-template-columns: var(--aside-w) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .panel-split > .row-desc { margin-top: 0; }
+
+  }
 
   .entry-head {
     display: flex;
@@ -1703,11 +1789,45 @@ details > summary::-webkit-details-marker { display: none; }
     gap: 0.5rem;
     align-items: start;
   }
+  @media (min-width: 1280px) {
+    .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .rule-n {
     font-family: var(--font-mono);
     font-size: 0.66rem;
     color: var(--accent);
     letter-spacing: 0.06em;
     padding-top: 0.25rem;
+  }
+}
+
+/* ─── Small-screen fixes shared by several components ───────────────────── */
+
+@layer components {
+  /* Flags like --not-reply must not break at the hyphen. Narrow screens still
+     need the break, or long identifiers would overflow. */
+  @media (min-width: 1024px) {
+    .prose p code,
+    .story-body code { white-space: nowrap; }
+  }
+
+  /* Comfortable touch targets; negative margins keep the visual rhythm. */
+  @media (max-width: 1023px) {
+    .entry-links a,
+    .masthead-links a,
+    .section-head a.action,
+    .breadcrumb a,
+    .site-footer a,
+    .account-handle {
+      display: inline-flex;
+      padding-block: 0.45rem;
+      margin-block: -0.45rem;
+    }
+    .entry-links { row-gap: 0.95rem; }
+    .masthead-links { row-gap: 0.95rem; }
+    .site-footer { row-gap: 0.95rem; }
+  }
+  @media (max-width: 480px) {
+    .masthead-sep { display: none; }
   }
 }
