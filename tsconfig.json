@@ -5,5 +5,11 @@
       "@/*": ["./src/*"]
     }
   },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ],
   "include": ["src", ".astro/types.d.ts"]
 }
