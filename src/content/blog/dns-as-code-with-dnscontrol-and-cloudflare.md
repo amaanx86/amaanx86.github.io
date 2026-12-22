@@ -2,7 +2,7 @@
 title: "DNS as Code: Managing Cloudflare Records with DNSControl"
 description: "Manual DNS edits in dashboards leave no audit trail and no review process. DNSControl turns your Cloudflare zone into a Git-backed, PR-reviewed, CI-deployed system - here is a working POC you can fork."
 date: 2026-05-17
-tags: [dns, cloudflare, infrastructure, devops, automation, github-actions]
+tags: ["cloudflare", "dns"]
 draft: false
 ---
 

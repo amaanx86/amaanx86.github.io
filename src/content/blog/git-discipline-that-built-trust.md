@@ -2,7 +2,7 @@
 title: "The Git habits that made reviewers trust me before they read a single line of code"
 description: "How a structured branching strategy, conventional commits, and knowing when to use cherry-pick instead of a full merge helped me stand out when contributing to projects on GitHub, GitLab, Azure DevOps, and AWS CodeCommit."
 date: 2026-04-15
-tags: [git, workflow, devops, career, open-source]
+tags: ["career", "open-source"]
 draft: false
 ---
 

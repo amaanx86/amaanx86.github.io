@@ -2,7 +2,7 @@
 title: "I Stopped Clicking Through the AWS Pricing Calculator. Now I Just Describe the Architecture."
 description: "The AWS Pricing Calculator MCP lets Claude build a real estimate from a sentence and hand back a shareable calculator.aws URL. No credentials, no clicking. For presales engineers this is the difference between a same-day quote and 'let me get back to you next week.'"
 date: 2026-06-27
-tags: ["aws", "mcp", "claude", "presales", "cost-optimization", "tools"]
+tags: ["aws", "ai", "tools"]
 draft: false
 ---
 

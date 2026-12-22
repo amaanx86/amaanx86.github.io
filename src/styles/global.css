@@ -1218,8 +1218,9 @@ details > summary::-webkit-details-marker { display: none; }
   /* Lifts the partner tier out of the muted eyebrow by contrast, not a second colour. */
   .masthead-emph { color: var(--text); font-weight: 500; }
   /* Homepage filmstrip: upstream project marks scrolling on a loop. The track holds two identical
-     sets and slides by exactly one set (-50%), so the seam is invisible. Monochrome, hairline
-     frame, no shadow; hover pauses and lifts the colour, it never moves the item. */
+     sets and slides by exactly one set (-50%), so the seam is invisible. Monochrome at
+     rest, hairline frame, no shadow. Hover pauses the strip and shows that one logo in its brand
+     colour; the label uses the text colour, since several brand yellows are unreadable on paper. */
   .filmstrip {
     overflow: hidden;
     border-top: 1px solid var(--border);
@@ -1251,8 +1252,16 @@ details > summary::-webkit-details-marker { display: none; }
     transition: color 0.15s ease;
   }
   .filmstrip-item:hover,
-  .filmstrip-item:focus-visible { color: var(--accent); }
-  .filmstrip-logo { display: inline-flex; width: 1.3rem; height: 1.3rem; flex-shrink: 0; }
+  .filmstrip-item:focus-visible { color: var(--text); }
+  .filmstrip-item:hover .filmstrip-logo,
+  .filmstrip-item:focus-visible .filmstrip-logo { color: var(--brand, var(--accent)); }
+  .filmstrip-logo {
+    display: inline-flex;
+    width: 1.3rem;
+    height: 1.3rem;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
   .filmstrip-logo svg { width: 100%; height: 100%; fill: currentColor; }
   @keyframes filmstrip-scroll { to { transform: translateX(-50%); } }
   /* No motion requested: stop the loop, drop the duplicate set, and let the strip scroll by hand. */

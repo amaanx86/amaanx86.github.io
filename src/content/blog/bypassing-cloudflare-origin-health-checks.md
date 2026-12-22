@@ -2,7 +2,7 @@
 title: "Bypassing Cloudflare for True Origin Health Checks with Blackbox Exporter and CoreDNS"
 description: "When Cloudflare masks origin failures, your health checks lie to you. A CoreDNS sidecar that overrides DNS resolution lets Blackbox Exporter probe origins directly while keeping TLS and Host headers intact."
 date: 2026-04-28
-tags: [observability, prometheus, cloudflare, dns, infrastructure, monitoring]
+tags: ["cloudflare", "dns", "observability"]
 draft: false
 ---
 

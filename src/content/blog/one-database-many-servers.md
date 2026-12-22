@@ -2,7 +2,7 @@
 title: "One Database, Many Servers: Shared-Disk, Shared-Storage, and Shared-Nothing Compared"
 description: "Oracle RAC and oGRAC share a disk. Aurora and AlloyDB share a storage service. Spanner and CockroachDB share nothing. What each design gives you, and how it handles high availability and disaster recovery."
 date: 2026-11-15
-tags: ["databases", "high-availability", "disaster-recovery", "aws", "gcp"]
+tags: ["databases", "aws"]
 draft: false
 ---
 

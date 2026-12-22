@@ -2,7 +2,7 @@
 title: "I Got Tired of Passing --profile on Every OCI CLI Command"
 description: "ocswitch is a small shell script that manages multiple OCI profiles and persists the active one across all terminal sessions. No more --profile flags, no more editing config files."
 date: 2026-05-22
-tags: ["oracle-cloud", "shell", "cli", "infrastructure", "tools"]
+tags: ["oracle-cloud", "tools"]
 draft: false
 ---
 

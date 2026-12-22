@@ -2,7 +2,7 @@
 title: "Moving from RSA 4096 to post-quantum on AWS without breaking existing workloads"
 description: "How to add ML-KEM and ML-DSA next to an existing RSA 4096 setup on AWS, which services support them today, and what happened when I tested old and new clients against a server with both certificates."
 date: 2026-12-22
-tags: ["aws", "security", "pki", "post-quantum", "tls", "kms"]
+tags: ["aws", "security"]
 draft: false
 ---
 

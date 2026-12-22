@@ -2,7 +2,7 @@
 title: "Desirable Difficulties"
 description: "Desirable difficulties is a cognitive psychology idea: making learning harder on purpose slows you down now and makes it stick later. This is the loop I run on to keep growing as a platform engineer, and the one I'm running now to get my head around AI/ML."
 date: 2026-07-31
-tags: ["career", "learning", "devops", "platform-engineering", "growth"]
+tags: ["career"]
 draft: false
 ---
 

@@ -2,7 +2,7 @@
 title: "End-to-End Supply Chain Security for a Go Project: TUF on CI, cosign, and SLSA L3"
 description: "How I wired together tuf-on-ci, Sigstore, SLSA L3 provenance, and GitHub Pages to build a fully verifiable release pipeline for oci-prometheus-sd-proxy with no long-lived signing keys anywhere."
 date: 2026-04-11
-tags: [security, supply-chain, tuf, sigstore, slsa, go, openssf]
+tags: ["security", "open-source"]
 ---
 
 Adding `cosign sign` to a CI pipeline and calling it "signed releases" is a bit like putting a lock on a glass door. The lock works. The glass does not. Signing the image proves a specific digest was signed by a specific identity at a specific time. It says nothing about whether the source commit matches what was built, whether the build environment was clean, or whether someone replaced the release asset after the fact.

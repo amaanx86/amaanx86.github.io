@@ -14,7 +14,15 @@ const recentPosts = allPosts
 type StripSource = { type: string; name: string; logo?: string; link?: string | null; links?: { href: string }[] };
 const upstream = (contributions as unknown as StripSource[])
   .filter((c) => c.type === 'upstream')
-  .map((c) => ({ name: c.name, svg: iconFor(c.logo)?.svg ?? null, href: c.links?.[0]?.href ?? c.link ?? '/projects' }));
+  .map((c) => {
+    const icon = iconFor(c.logo);
+    return {
+      name: c.name,
+      svg: icon?.svg ?? null,
+      brand: icon ? `--brand:#${icon.hex}` : undefined,
+      href: c.links?.[0]?.href ?? c.link ?? '/projects',
+    };
+  });
 
 const allPostsData = allPosts.map((p) => ({
   slug: p.id,
@@ -76,13 +84,9 @@ const socials = [
       </div>
 
       <p class="page-lede">
-        Building infrastructure at scale across AWS, OCI, and Azure. Designing observability
-        stacks, hardening platform security, and shipping open source tooling that fills real gaps.
-      </p>
-
-      <p class="page-lede" style="font-size:0.9rem;margin-top:1rem;color:var(--text-faint)">
-        Multi-cloud infrastructure, enterprise observability, large-scale migrations, and platform
-        security for an AWS Premier Implementation Partner and MSP.
+        I build and secure cloud infrastructure for clients, mostly on AWS, and also on Oracle Cloud
+        and Azure. A lot of the work is migrations, usually onto AWS from VMware, a data centre, or
+        another cloud.
       </p>
 
       <nav class="masthead-links" style="margin-top:2rem" aria-label="Elsewhere">
@@ -111,7 +115,7 @@ const socials = [
         <ul class="filmstrip-track">
           {upstream.map((p) => (
             <li>
-              <a class="filmstrip-item" href={p.href} target="_blank" rel="noopener noreferrer" title={`${p.name}: view the pull request`}>
+              <a class="filmstrip-item" style={p.brand} href={p.href} target="_blank" rel="noopener noreferrer" title={`${p.name}: view the pull request`}>
                 {p.svg && <span class="filmstrip-logo" aria-hidden="true" set:html={p.svg} />}
                 <span>{p.name}</span>
               </a>
@@ -120,7 +124,7 @@ const socials = [
           {/* Second copy makes the loop seamless; hidden from screen readers and the tab order. */}
           {upstream.map((p) => (
             <li aria-hidden="true" class="filmstrip-dup">
-              <a class="filmstrip-item" href={p.href} target="_blank" rel="noopener noreferrer" tabindex="-1">
+              <a class="filmstrip-item" style={p.brand} href={p.href} target="_blank" rel="noopener noreferrer" tabindex="-1">
                 {p.svg && <span class="filmstrip-logo" set:html={p.svg} />}
                 <span>{p.name}</span>
               </a>

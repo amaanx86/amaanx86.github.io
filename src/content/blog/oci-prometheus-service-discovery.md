@@ -2,7 +2,7 @@
 title: "Built My Own Prometheus Service Discovery for Oracle Cloud Because a 3-Year-Old PR Never Got Merged"
 description: "When the upstream OCI service discovery PR sat open for three years, I built the other end of the HTTP SD interface myself. This is running in production across 10+ OCI tenancies."
 date: 2026-04-12
-tags: [observability, prometheus, oracle-cloud, go, infrastructure, open-source]
+tags: ["observability", "oracle-cloud", "open-source"]
 draft: false
 ---
 

@@ -2,7 +2,7 @@
 title: "Forward Deployed Engineer is an old job with a new name, plus an agent"
 description: "Shipping systems into environments you don't own, getting them through security review, and handing them to a team that has to run them is not new work. Agents add a real layer on top. Here's what carried over when I started building agents on AWS, and what I had to learn."
 date: 2026-10-31
-tags: ["fde", "ai", "agents", "aws", "career", "platform-engineering"]
+tags: ["ai", "aws", "career"]
 draft: false
 ---
 

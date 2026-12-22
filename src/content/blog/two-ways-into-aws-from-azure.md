@@ -2,7 +2,7 @@
 title: "Two Ways into AWS from Azure: Entra ID Federation and IAM Roles Anywhere"
 description: "An Azure workload that needs S3 or SQS usually ends up with an AWS access key in Key Vault. There are two ways to get rid of that key, and only one of them also works for your data centre, Oracle Cloud, and anywhere else that has no identity provider AWS can trust."
 date: 2026-11-23
-tags: ["aws", "security", "iam", "azure", "identity"]
+tags: ["aws", "azure", "security"]
 draft: false
 ---
 
